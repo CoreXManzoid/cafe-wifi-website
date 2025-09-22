@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Home - Coffee & Wifi{% endblock %}
+
+{% block content %}
+<div class="bg-light py-5 text-center">
+  <div class="container">
+    <h1 class="display-4 mb-3 text-dark">☕️ Coffee & Wifi 💻</h1>
+    <p class="lead text-dark">Want to work in a cafe but need power and wifi?</p>
+    <hr class="my-4" style="max-width: 300px; margin: auto;">
+    <p class="mb-4 text-dark">You've found the right place! Explore our collection of cafes with info on power socket availability, wifi, and coffee quality.</p>
+
+    <div class="d-grid gap-3 col-12 col-md-6 mx-auto">
+      <a class="btn btn-warning btn-lg" href="{{ url_for('cafes') }}">☕ View All Cafes</a>
+      <a class="btn btn-warning btn-lg" href="{{ url_for('random_cafe') }}">🎲 Show Me a Random Cafe</a>
+      <a class="btn btn-warning btn-lg" href="{{ url_for('search') }}">📍 Search by Location</a>
+      <a class="btn btn-warning btn-lg" href="{{ url_for('add_cafe') }}">➕ Add a New Cafe</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

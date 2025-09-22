@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Search Cafe{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white text-center">
+          <h2 class="mb-0">🔍 Search by Location</h2>
+        </div>
+
+        <div class="card-body">
+          {% with messages = get_flashed_messages() %}
+            {% if messages %}
+              <div class="alert alert-warning text-center" role="alert">
+                {% for message in messages %}
+                  ⚠️ {{ message }}
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endwith %}
+
+          <form method="POST" role="search">
+            <div class="form-floating mb-3">
+              <input type="text" name="search" id="locationInput"
+                     class="form-control" placeholder="City" required>
+              <label for="locationInput">Enter City Name (e.g., Paris)</label>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary btn-lg">Search</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card-footer text-center">
+          <a href="{{ url_for('home') }}" class="btn btn-link">← Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
