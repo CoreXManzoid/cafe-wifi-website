@@ -15,7 +15,7 @@ A responsive Flask web application that helps users find, add, and explore cafes
 
 ## 📷 Preview
 
-![Preview](https://via.placeholder.com/800x400?text=Preview+Coming+Soon)
+![Preview](https://i.ibb.co/MksvCXXY/wifi-cafe.jpg)
 
 ## 🚀 Getting Started
 
@@ -75,7 +75,7 @@ cafe-finder/
 │   └── search.html
 │
 ├── app.py
-├── CafeDATABASE.db
+├── instance/CafeDATABASE.db
 └── README.md
 ```
 
@@ -101,7 +101,7 @@ cafe-finder/
 
 ## ✍️ Customization Ideas
 
-- Add edit/delete options for cafes  
+- Add edit/delete options for cafes (Upgraded in second commmit)
 - Add user login/registration  
 - Implement REST API for external use  
 - Deploy on Render, PythonAnywhere, or Railway  

@@ -1,17 +1,21 @@
+# Flask packages
 from flask import Flask, render_template, redirect, url_for, request, flash
+# bootstrap5
 from flask_bootstrap import Bootstrap5
+# flask database
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy import Integer, String, Float
+# flask form
 from flask_wtf import FlaskForm
 from wtforms import StringField, validators as v, SubmitField, SelectField, URLField, FloatField
 from wtforms.validators import DataRequired, URL
+
 from random import choice
 
+#--------------- Creating and initilizing database-----------------#
 class Base(DeclarativeBase):
     pass
-
-
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = '8BYkEfBA6O6donzWlSihBXox7C0sKR6b'
@@ -33,8 +37,11 @@ class Cafes(db.Model):
     Call: Mapped[str] = mapped_column(String, nullable=False)
     Seats: Mapped[str] = mapped_column(String, nullable=False)
     Coffee_Price: Mapped[float] = mapped_column(Float, nullable=False)
+    
+with app.app_context():
+    db.create_all()
 
-
+# create the flask form for add and update cafe.
 class CafeForm(FlaskForm):
     cafe = StringField('Cafe name', validators=[DataRequired(), v.Length(min=3)])
     location_url = URLField('Add location URL from Google Maps', validators=[DataRequired(), URL(message="Please enter a valid URL.")])
@@ -47,9 +54,7 @@ class CafeForm(FlaskForm):
     coffee_price = StringField('Coffe_price', validators=[DataRequired()])
     submit = SubmitField('Submit')
 
-with app.app_context():
-    db.create_all()
-# all Flask routes below
+#------------------ Flask routes ----------------------#
 @app.route("/")
 def home():
     return render_template("index.html")
@@ -99,5 +104,41 @@ def search():
                 return redirect(url_for('search'))
             return render_template('cafes.html', cafes=cafes)
     return render_template('search.html')
+
+@app.route('/delete/<int:id>')
+def delete(id):
+    with app.app_context():
+        cafe_to_delete = db.session.execute(db.select(Cafes).where(Cafes.id == id)).scalar()
+        db.session.delete(cafe_to_delete)
+        db.session.commit()
+        return redirect(url_for('cafes'))
+
+@app.route('/edit/<int:id>', methods=['GET', 'POST'])
+def edit(id):
+    with app.app_context():
+        cafe = db.session.execute(db.select(Cafes).where(Cafes.id == id)).scalar()
+        form = CafeForm(cafe=cafe.Cafe,
+                        location_url=cafe.Location_URL,
+                        image=cafe.Image_URL,
+                        location=cafe.Location,
+                        wifi=cafe.Wifi,
+                        power=cafe.Power,
+                        call=cafe.Call,
+                        seats=cafe.Seats,
+                        coffee_price=cafe.Coffee_Price)
+        if form.validate_on_submit():
+            cafe.Cafe=form.cafe.data.capitalize()
+            cafe.Location_URL=form.location_url.data
+            cafe.Image_URL=form.image.data
+            cafe.Location=form.location.data
+            cafe.Wifi= form.wifi.data
+            cafe.Call= form.call.data
+            cafe.Power = form.power.data
+            cafe.Seats = form.seats.data
+            cafe.Coffee_Price = form.coffee_price.data
+            db.session.commit()
+            return redirect(url_for('cafes'))
+    return render_template('add.html', form=form)
+    
 if __name__ == '__main__':
     app.run(debug=True)
